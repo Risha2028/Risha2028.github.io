@@ -168,29 +168,48 @@ a:hover{text-decoration-color:var(--accent-fg)}
 .section{padding-block:clamp(3rem,8vw,6rem)}
 .section-title{font-size:clamp(1.6rem,1.3rem + 1.3vw,2.3rem);letter-spacing:.05em;text-transform:uppercase;margin-bottom:clamp(1.4rem,3vw,2.2rem);color:var(--fg)}
 /* "Selected work" sits directly on top of the first colour block */
-.section--work{padding-block:clamp(1.6rem,4vw,3rem) clamp(3rem,7vw,5rem)}
+.section--work{padding-block:clamp(1.6rem,4vw,3rem) 0}
 .work-title{margin-bottom:clamp(1.6rem,3.5vw,2.4rem)}
 
-/* ---------- work grid: two columns of small images in colour squares ---------- */
-.tiles{
-  list-style:none;margin:0;padding:0;max-width:60rem;
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:clamp(1.6rem,5vw,2.8rem) clamp(1rem,3.5vw,2.4rem);
+/* ---------- work grid: full-bleed colour band, white cards floating on it ---------- */
+.grid{
+  list-style:none;margin:0;padding:0;
+  display:grid;gap:0;
+  width:100%;
 }
-.tile{display:block;color:var(--fg);text-decoration:none}
-.tile__swatch{
-  display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:var(--accent);
-  transition:transform .3s cubic-bezier(.2,.7,.3,1);
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.grid > li{
+  display:flex;
+  justify-content:center;
+  background-color:color-mix(in srgb,var(--accent) 87%,#2A1810);
+  background-image:var(--grain);
+  background-size:180px 180px;
+  background-blend-mode:soft-light;
+  padding:clamp(1.5rem,4.5vw,3.4rem) clamp(1rem,2vw,1.6rem);
 }
-.tile__swatch img{width:68%;aspect-ratio:4/3;object-fit:cover}
-.tile__title{
-  display:block;margin-top:.85rem;text-align:center;
-  font-size:var(--step--1);letter-spacing:.1em;text-transform:uppercase;font-weight:500;line-height:1.4;
-  color:var(--fg-soft);
+
+.card{
+  display:flex;flex-direction:column;width:100%;max-width:400px;
+  background-color:var(--paper-2);
+  background-image:var(--grain);
+  background-size:170px 170px;
+  background-blend-mode:multiply;
+  border:0;
+  border-radius:var(--radius-md);overflow:hidden;text-decoration:none;color:var(--ink);
+  box-shadow:0 6px 16px -12px rgba(9,47,51,.45);
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease;
 }
-@media(hover:hover){.tile:hover .tile__swatch{transform:translateY(-4px)}}
-.tile:hover .tile__title,.tile:focus-visible .tile__title{color:var(--fg)}
-.tile:focus-visible{outline:2.5px solid var(--fg);outline-offset:4px}
+.card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:0 16px 28px -16px rgba(9,47,51,.5);text-decoration:none}
+.card__img{display:block;aspect-ratio:16/11;background:color-mix(in srgb,var(--accent) 26%,var(--paper-2));overflow:hidden;position:relative}
+.card__img img{width:100%;height:100%;object-fit:cover}
+.card__img--empty{display:grid;place-content:center;text-align:center;padding:1.5rem}
+.card__img--empty span{font-family:var(--font-display);font-style:italic;color:var(--ink);font-size:var(--step-1);opacity:.75}
+.card__body{display:flex;flex-direction:column;flex:1;padding:clamp(1.1rem,2.6vw,1.5rem)}
+.card__result{display:block;color:var(--ink-soft);line-height:1.55}
+.card__body h3{font-size:var(--step-2);margin-bottom:.55rem}
+.card__more{display:inline-block;margin-top:auto;padding-top:1rem;color:var(--link);font-weight:500}
+.card__more::after{content:" \2192";transition:margin-left .25s ease}
+.card:hover .card__more::after{margin-left:.25rem}
 
 /* accent map — --accent fills the block, --on-accent is text that sits on it */
 [data-accent="terracotta"]{--accent:var(--terracotta);--on-accent:#FFFFFF}
@@ -319,7 +338,10 @@ a:hover{text-decoration-color:var(--accent-fg)}
   font-size:var(--step--1);letter-spacing:.16em;text-transform:uppercase;
 }
 .lead-list dt{font-style:normal;font-weight:600}
-.shot{background-image:none}
+.grid > li,.card,.shot{background-image:none}
+.card{box-shadow:0 2px 10px -6px rgba(9,47,51,.4)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(9,47,51,.55);text-decoration:none}}
+.card:focus-visible{outline:none;transform:translateY(-3px);text-decoration:none;box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--paper-2)}
 .shot{box-shadow:none}
 .hero__portrait img{box-shadow:0 12px 30px -20px rgba(0,0,0,.6)}
 .btn{padding:.75rem 1.5rem;letter-spacing:.02em}
@@ -376,8 +398,8 @@ body.js [data-reveal].in{opacity:1;transform:none}
   body::before{display:none}
   .topbar{backdrop-filter:none;-webkit-backdrop-filter:none}
   .topbar::after{display:none}
-  .tile__swatch{background-color:var(--accent)}
-  .shot{background-image:none}
+  .grid > li{background-color:var(--accent);background-image:none}
+  .card,.shot{background-image:none}
   .pill,.btn--ghost{backdrop-filter:none;-webkit-backdrop-filter:none}
   .btn{background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
   .btn--ghost{background:transparent;color:var(--ink)}
