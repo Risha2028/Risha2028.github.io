@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pregnancy Kick Band · Risha Suvarna</title>
+<meta name="description" content="A wearable fetal kick tracker: an ESP32 band with thin-film force sensors that streams kicks over WiFi to an app with a 3D belly heat map. Built for ME C178 Design for the Human Body.">
+<meta name="theme-color" content="#2A1810">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232A1810'/%3E%3Cpath d='M6 21c6 0 4-11 10-11s4 11 10 11' fill='none' stroke='%23EA8913' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2.4' fill='%23FDABA5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-accent="terracotta">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="brand__avatar" src="headshot%20risha.jpeg" alt="" width="34" height="34"> Risha Suvarna</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="detail" id="main" aria-labelledby="d-title">
+  <div class="wrap">
+    <header class="detail__head">
+    <a class="back" href="index.html#work">All projects</a>
+
+    <p class="detail__eyebrow">ME&nbsp;C178 Design for the Human Body &middot; 5-person team &middot; I built the app</p>
+    <h1 class="detail__title" id="d-title">Pregnancy Kick <span class="mark mark--tall">Band</span></h1>
+    <p class="detail__result">A belly band that senses fetal kicks with four thin-film pressure sensors and streams them to a companion app, turning manual kick counting into an automatic, at-a-glance view of how often, how hard, and where the baby moves. Picks up kicks as light as 0.196&nbsp;N.</p>
+    </header>
+
+    <div class="detail__media" data-reveal>
+      <figure class="shot shot--bleed">
+        <div class="video-embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/eGfRsLk6OoE?rel=0" title="Pregnancy Kick Band demo video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption>Demo video</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>The problem</h2>
+      <p>About 25% of stillbirths could be prevented by monitoring the baby&rsquo;s movements. A significant drop in fetal movement can signal reduced oxygen or nutrient flow, which is linked to preterm birth, growth restriction, and hemorrhage. Yet tracking movement is still a manual process: lie still, count kicks, write them down. Our interviews also pointed to a second need, since many pregnant people deal with lower back pain and look for external support to carry the baby&rsquo;s weight. We set out to build a band that supports the belly and automates kick monitoring.</p>
+    </div>
+
+    <div class="detail__media" data-reveal>
+      <figure class="shot shot--bleed">
+        <img src="kickband-concept.jpg" alt="Render of a black pregnancy support band wrapped around a belly, with four circular pressure sensors along its lower edge wired to a small microcontroller board on the side." loading="lazy">
+        <figcaption>Concept: four pressure sensors along the band, wired to an ESP32 on the side</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>Ideation</h2>
+      <p>Each of us sketched five concepts, ranging from cross-back straps to motorized straps that tighten to lift the belly. We scored all 25 in a Pugh matrix on cost, comfort, feasibility, durability, and safety. Three concepts tied for the top score, one of them mine.</p>
+    </div>
+
+    <div class="detail__media" data-reveal>
+      <div class="shot-row">
+        <figure class="shot"><img src="kickband-sketch1.jpg" alt="Grid-paper sketch of a pregnant figure wearing blue cross-back straps with shoulder padding, a Velcro belly strap, and a motor at the hip that tightens the straps." loading="lazy"><figcaption>Cross-back straps with a tightening motor</figcaption></figure>
+        <figure class="shot"><img src="kickband-sketch2.jpg" alt="Grid-paper sketch, side and back views, of a pink support panel running from the shoulders down the back and under the belly." loading="lazy"><figcaption>Full-back support panel</figcaption></figure>
+        <figure class="shot"><img src="kickband-sketch3.jpg" alt="Sketch of a figure wearing a sling over one shoulder under the belly, with a motor at the shoulder and an arrow showing upward force." loading="lazy"><figcaption>Motorized sling for upward lift</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>Electronics</h2>
+      <p>The band runs on an Adafruit ESP32 Feather&nbsp;V2 powered by a LiPo battery, reading four thin-film pressure sensors. The ESP32 sends the readings over WiFi to the app.</p>
+
+      <h2>Testing without a pregnant tester</h2>
+      <p>We didn&rsquo;t have pregnant testers on hand, so we designed and 3D printed a test rig: a curved frame shaped like a belly, on two posts, that holds the band so we could press and tap at known spots and check what the sensors picked up. At around 30 weeks a baby&rsquo;s kick can reach 10.5&nbsp;lb (46.7&nbsp;N); our sensors registered kicks as light as 0.196&nbsp;N, comfortably covering that range.</p>
+    </div>
+
+    <div class="detail__media" data-reveal>
+      <div class="shot-duo">
+        <figure class="shot">
+          <img src="kickband-test-rig.jpg" alt="Green 3D-printed test rig with a curved frame wrapped in a teal fabric band holding pink sensor pads, wired to a breadboard with an ESP32 Feather and a LiPo battery." loading="lazy">
+          <figcaption>The band on the test rig, wired to the ESP32 and battery</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="kickband-rig-cad.jpg" alt="CAD render of the test rig: a curved rectangular frame with mounting holes at each end, held up by two flared posts on a flat base plate." loading="lazy">
+          <figcaption>Test rig CAD: a curved, belly-shaped frame</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>The app</h2>
+      <p>I designed and built the companion app. The home screen centers on a 3D belly model: pressure shows up live as a gradient from light to strong, and a dashed ring marks where the last movement was. Below it, cards show kicks since midnight, the time of the last kick, and kick intensity, sorted into gentle, medium, and strong bands from the sensors&rsquo; 0&ndash;4,095 reading. I kept it calm and simple, for someone checking in many times a day.</p>
+    </div>
+
+    <div class="detail__media" data-reveal>
+      <figure class="shot" style="max-width:320px;justify-self:center">
+        <img src="kickband-app.jpg" alt="App home screen: a greeting, a 'Baby's movement' card with a grayscale 3D belly model and a light-to-strong pressure scale, a 'Kicks today' counter, a 'Last kick' card, and a 'Kick intensity' bar split into gentle, medium and strong." loading="lazy">
+        <figcaption>App home screen</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>What&rsquo;s next</h2>
+      <p>Swap the four small sensors for one long piezoelectric strip, shrink the electronics and test for comfort and fit, then run tests with pregnant users to check comfort and sensing accuracy, and keep iterating from their feedback.</p>
+    </div>
+
+    <div class="detail__meta">
+      <div>
+        <h3>Tools</h3>
+        <ul class="pills">
+          <li class="pill">ESP32 Feather V2</li><li class="pill">Thin-film pressure sensors</li><li class="pill">WiFi data streaming</li><li class="pill">App UI design</li><li class="pill">3D-printed test rig</li><li class="pill">Pugh matrix</li><li class="pill">User interviews</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Team</h3>
+        <p>ME&nbsp;C178 at UC&nbsp;Berkeley, Fall 2026, with Alicia Wang, Alli Wang, Jacqueline Garcia Martin, and Madeleine Ren. I built the app and ran user interviews; a teammate wrote the ESP32 firmware.</p>
+      </div>
+    </div>
+
+    <nav class="pagenav" aria-label="Projects">
+      <a class="pagenav__prev" href="enabletech.html">EnableTech Website</a>
+      <a class="pagenav__next" href="index.html#work">All projects</a>
+    </nav>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Risha Suvarna &middot; UC Berkeley Mechanical Engineering</span>
+    <span>Built 2026</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -261,6 +261,8 @@ a:hover{text-decoration-color:var(--accent-fg)}
 .shot{background-color:var(--paper-2);background-image:var(--grain);background-size:200px 200px;background-blend-mode:multiply;border:1px solid var(--line);border-radius:var(--radius-md);padding:10px;box-shadow:var(--shadow-soft)}
 .shot img{border-radius:10px;width:100%}
 .shot--bleed{padding:0;overflow:hidden}
+.video-embed{position:relative;aspect-ratio:16/9;background:#000}
+.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .shot figcaption{font-size:var(--step--1);color:var(--ink-soft);margin-top:8px;padding:0 3px 3px}
 .shot--bleed figcaption{padding:9px 12px}
 .prose a,.detail__meta a{color:var(--link-fg)}
