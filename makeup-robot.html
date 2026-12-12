@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makeup-Applying Robot Arm · Risha Suvarna</title>
+<meta name="description" content="An assistive UR7e robot arm that finds a face with MediaPipe, picks up its own brush, matches blush shade to skin tone, and applies it with PI force control. EECS 106A final project.">
+<meta name="theme-color" content="#2A1810">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232A1810'/%3E%3Cpath d='M6 21c6 0 4-11 10-11s4 11 10 11' fill='none' stroke='%23EA8913' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2.4' fill='%23FDABA5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-accent="blossom">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="brand__avatar" src="headshot%20risha.jpeg" alt="" width="34" height="34"> Risha Suvarna</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="detail" id="main" aria-labelledby="d-title">
+  <div class="wrap">
+    <header class="detail__head">
+    <a class="back" href="index.html#work">All projects</a>
+
+    <p class="detail__eyebrow">EECS&nbsp;106A Intro to Robotics &middot; Team 12 &middot; ROS&nbsp;2 + UR7e</p>
+    <h1 class="detail__title" id="d-title">Makeup-Applying <span class="mark mark--tall">Robot</span></h1>
+    <p class="detail__result">An assistive robot for people with tremors, arthritis, or limited hand mobility. A UR7e arm finds the face, picks up its own brush, loads the blush shade that suits the skin tone, and applies it with gentle, force-controlled contact. Nothing about the face or tray is hard-coded.</p>
+    </header>
+
+    <div class="detail__media" data-reveal>
+      <figure class="shot shot--bleed">
+        <div class="video-embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/IUvssPZldiw?rel=0" title="Makeup-applying robot demo video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption>Demo video</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>System design</h2>
+      <p>The routine runs as ROS&nbsp;2 nodes around one RealSense camera on the robot&rsquo;s wrist: find the face and tray, pick up the brush, load blush by feel, paint the strokes, and put the brush back.</p>
+      <ul>
+        <li><strong>Perception.</strong> MediaPipe Face Mesh finds 468 face landmarks, lifted to 3D with depth. ArUco tags locate the tray, with the brush and blush pans stored relative to it. Cheek skin is converted to CIELAB and scored with the Individual Typology Angle, a dermatology standard, to pick a light or dark blush pan for each cheek.</li>
+      </ul>
+    </div>
+
+    <div class="detail__media" data-reveal>
+      <figure class="shot shot--bleed">
+        <img src="makeup-perception.jpg" alt="Wrist camera view with a perception overlay: ArUco tags 14, 15 and 16 on a blue makeup tray, circles marking two blush pans and the brush with their distances, a box around the mannequin face, and labels reading right cheek ITA 22 (tan) and left cheek ITA 81 (very light)." loading="lazy">
+        <figcaption>Pre-flight overlay: tray tags, blush pans, brush, and face found, with a skin-tone reading for each cheek</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" data-reveal>
+      <ul>
+        <li><strong>Planning.</strong> MoveIt tries straight-line moves first, then joint moves, and RRT only as a last resort. Near the face, the arm makes 3&nbsp;cm hops on a cheek, lifts 20&nbsp;cm between cheeks, and is capped at 4&nbsp;rad of total joint travel. Strokes stay 20&nbsp;mm clear of the eyes and lips.</li>
+        <li><strong>Control.</strong> Camera depth was off by up to 2.5&nbsp;cm near the edge of the face, so a fixed press depth missed one cheek entirely. Instead, the brush steps toward the surface until the wrist force sensor feels contact, then a PI loop adjusts depth to hold 1.5&nbsp;N on the cheek and 3&nbsp;N in the blush pan, with an 8&nbsp;N hard stop.</li>
+      </ul>
+    </div>
+
+    <div class="detail__media" data-reveal>
+      <figure class="shot shot--bleed">
+        <img src="makeup-pi-control.jpg" alt="Block diagram of the force loop: target force minus measured force feeds a PI controller, a step clamp, and the UR7e, which moves the brush into a surface that acts like a spring; the wrist force sensor feeds back the measured force. A safety layer above backs off above 4 N and stops the routine above 8 N." loading="lazy">
+        <figcaption>PI force loop, with a safety layer that is always on</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>Challenges</h2>
+      <ul>
+        <li><strong>Head orientation.</strong> With the head upright, cheek poses pushed the arm into singularities and protective stops. Laying the head flat gave the camera a better view and kept the joints away from their limits.</li>
+        <li><strong>Wrist singularities.</strong> Long strokes from the cheekbone to the temple made the wrist swing toward the tray and its own arm. We shortened the strokes and centered them on the cheek.</li>
+        <li><strong>Skin color.</strong> HSV was unreliable for skin tone, so we switched to CIELAB.</li>
+      </ul>
+    </div>
+
+    <div class="detail__media" data-reveal>
+      <div class="shot-duo">
+        <figure class="shot">
+          <img src="makeup-head-upright.jpg" alt="UR7e arm reaching toward a mannequin head standing upright on a table." loading="lazy">
+          <figcaption>Before: head upright, frequent singularities</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="makeup-head-flat.jpg" alt="UR7e arm above a mannequin head lying flat on the table next to the blue makeup tray." loading="lazy">
+          <figcaption>After: head flat beside the tray</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>What&rsquo;s next</h2>
+      <p>Force-controlled strokes along the whole cheek, closed-loop coverage that adds strokes until both cheeks are evenly pink, an iPad app for drawing a look on the camera image, and eyeliner and lipstick.</p>
+    </div>
+
+    <div class="detail__meta">
+      <div>
+        <h3>Tools</h3>
+        <ul class="pills">
+          <li class="pill">ROS&nbsp;2</li><li class="pill">UR7e</li><li class="pill">MoveIt</li><li class="pill">Python</li><li class="pill">MediaPipe</li><li class="pill">OpenCV</li><li class="pill">Intel RealSense</li><li class="pill">ArUco tags</li><li class="pill">Force/torque sensing</li><li class="pill">PI force control</li><li class="pill">RViz</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Team</h3>
+        <p>EECS&nbsp;106A at UC&nbsp;Berkeley, Fall 2026, with Shannon McFadden, Jacqueline Garcia Marin, and Alicia Wang.</p>
+      </div>
+    </div>
+
+    <nav class="pagenav" aria-label="Projects">
+      <a class="pagenav__prev" href="ball-thrower.html">Ball Thrower</a>
+      <a class="pagenav__next" href="grip-gadget.html">Next: <span class="mark" style="--accent:var(--blossom)">Assistive Grip Device</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Risha Suvarna &middot; UC Berkeley Mechanical Engineering</span>
+    <span>Built 2026</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
