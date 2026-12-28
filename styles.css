@@ -438,3 +438,11 @@ body.js [data-reveal].in{opacity:1;transform:none}
   .btn{background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
   .btn--ghost{background:transparent;color:var(--ink)}
 }
+
+/* home page: reddish brown in place of the teal accents (lighter tint for small text, for contrast) */
+@media screen{
+  html.theme-dark body.home{--accent2-fg:#DD7A58}
+  .home .topbar::after{background:var(--terracotta)}
+  .home .btn:not(.btn--ghost){background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+  .home .btn:not(.btn--ghost):hover{background:transparent;border-color:var(--fg);color:var(--fg)}
+}
