@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Makeup-Applying Robot Arm · Risha Suvarna</title>
-<meta name="description" content="An assistive UR7e robot arm that finds a face with MediaPipe, picks up its own brush, matches blush shade to skin tone, and applies it with PI force control. EECS 106A final project.">
+<title>Makeup-Applying Robot · Risha Suvarna</title>
+<meta name="description" content="An assistive UR7e robot arm that finds a face, picks a blush shade from skin tone, and applies it by touch. EECS 106A final project, team of 4.">
 <meta name="theme-color" content="#2A1810">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232A1810'/%3E%3Cpath d='M6 21c6 0 4-11 10-11s4 11 10 11' fill='none' stroke='%23EA8913' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2.4' fill='%23FDABA5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,10 +31,29 @@
     <header class="detail__head">
     <a class="back" href="index.html#work">All projects</a>
 
-    <p class="detail__eyebrow">EECS&nbsp;106A Intro to Robotics &middot; Team 12 &middot; ROS&nbsp;2 + UR7e</p>
+    <p class="detail__eyebrow">EECS&nbsp;106A Intro to Robotics &middot; Team of 4 &middot; Fall 2026</p>
     <h1 class="detail__title" id="d-title">Makeup-Applying <span class="mark mark--tall">Robot</span></h1>
-    <p class="detail__result">An assistive robot for people with tremors, arthritis, or limited hand mobility. A UR7e arm finds the face, picks up its own brush, loads the blush shade that suits the skin tone, and applies it with gentle, force-controlled contact. Nothing about the face or tray is hard-coded.</p>
+    <p class="detail__result">A UR7e manipulator that localizes a face with a wrist-mounted RGB-D camera, selects a blush shade from measured skin tone, and applies it under PI force control.</p>
     </header>
+
+    <ul class="stats" aria-label="Key results">
+      <li><b>143</b><span>logged runs on the real robot</span></li>
+      <li><b>151</b><span>blush strokes painted on the real robot</span></li>
+      <li><b>1.0&ndash;1.6&nbsp;N</b><span>contact force on the cheek, target 1.5&nbsp;N</span></li>
+      <li><b>87%</b><span>of moves near the face were straight lines</span></li>
+    </ul>
+
+    <div class="prose" data-reveal>
+      <h2>My contribution</h2>
+      <ul>
+        <li>Developed the initial MoveIt path-planning and MediaPipe face-perception pipelines and tested them in UR7e simulation</li>
+        <li>Integrated a CIELAB-based skin-tone detection pipeline to select the blush shade</li>
+        <li>Designed a hybrid planner (Cartesian first, then a joint-space line, with RRT as a checked fallback) for shorter, more predictable paths near the face</li>
+        <li>Implemented a safety box around the head</li>
+        <li>Designed the CAD for the brush tray</li>
+      </ul>
+      <p style="margin-top:1rem">Teammates: Shannon McFadden, Jacqueline Garcia Martin, and Alicia Wang.</p>
+    </div>
 
     <div class="detail__media" data-reveal>
       <figure class="shot shot--bleed">
@@ -46,25 +65,61 @@
     </div>
 
     <div class="prose" data-reveal>
-      <h2>System design</h2>
-      <p>The routine runs as ROS&nbsp;2 nodes around one RealSense camera on the robot&rsquo;s wrist: find the face and tray, pick up the brush, load blush by feel, paint the strokes, and put the brush back.</p>
-      <ul>
-        <li><strong>Perception.</strong> MediaPipe Face Mesh finds 468 face landmarks, lifted to 3D with depth. ArUco tags locate the tray, with the brush and blush pans stored relative to it. Cheek skin is converted to CIELAB and scored with the Individual Typology Angle, a dermatology standard, to pick a light or dark blush pan for each cheek.</li>
-      </ul>
+      <h2>Problem and requirements</h2>
+      <p>Makeup application requires fine, steady motor control. The target user has limited hand and arm mobility, for example from tremor or arthritis. The system must operate safely near the eyes and lips.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Requirement</th><th scope="col">Target</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Find the face and rig</th><td>No hard-coded positions</td><td>Met. Face landmarks and tags every run.</td></tr>
+            <tr><th scope="row">Choose the shade</th><td>Match each cheek</td><td>Met. The darker cheek gets the darker blush.</td></tr>
+            <tr><th scope="row">Handle its own brush</th><td>Pick up, load, return</td><td>Met. Brush returned in 34 runs.</td></tr>
+            <tr><th scope="row">Stay off eyes and lips</th><td>20&nbsp;mm keep-out</td><td>Mostly met. One early run reached an eye on the mannequin before tuning.</td></tr>
+            <tr><th scope="row">Press gently</th><td>1.5&nbsp;N, hard stop at 8&nbsp;N</td><td>Met. Held 1.0&ndash;1.6&nbsp;N.</td></tr>
+            <tr><th scope="row">Check before acting</th><td>Stop runs that would fail</td><td>Met. Setup and preflight checks.</td></tr>
+            <tr><th scope="row">Repeat reliably</th><td>Finish the full routine</td><td>Partly met. 6 of 13.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>System operation</h2>
+      <p>A wrist-mounted camera perceives both the face and the rig. A pre-flight overlay reports face pose, per-cheek skin tone, three ArUco tags, and reachability. Once it reads READY, an operator confirms the run. The robot plans two strokes per cheek, grasps the brush, loads pigment with circular motions at 3&nbsp;N, applies it at about 1.5&nbsp;N, and returns the brush.</p>
     </div>
 
     <div class="detail__media" data-reveal>
-      <figure class="shot shot--bleed">
-        <img src="makeup-perception.jpg" alt="Wrist camera view with a perception overlay: ArUco tags 14, 15 and 16 on a blue makeup tray, circles marking two blush pans and the brush with their distances, a box around the mannequin face, and labels reading right cheek ITA 22 (tan) and left cheek ITA 81 (very light)." loading="lazy">
-        <figcaption>Pre-flight overlay: tray tags, blush pans, brush, and face found, with a skin-tone reading for each cheek</figcaption>
-      </figure>
+      <div class="shot-duo">
+        <figure class="shot">
+          <img src="makeup-rig-photo.jpg" alt="UR7e robot arm above a blue 3D-printed makeup rig holding a blush pan and tags, next to a painted foam mannequin head lying flat on a table." loading="lazy">
+          <figcaption>The setup: wrist camera and gripper, makeup rig, and mannequin lying flat</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="makeup-perception.jpg" alt="Wrist camera view with a perception overlay: ArUco tags 14, 15 and 16 on a blue makeup tray, circles marking two blush pans and the brush with their distances, a box around the mannequin face, and labels reading right cheek ITA 22 (tan) and left cheek ITA 81 (very light)." loading="lazy">
+          <figcaption>Pre-flight overlay: tags, pans, brush, face, and a skin-tone reading for each cheek</figcaption>
+        </figure>
+      </div>
     </div>
 
     <div class="prose" data-reveal>
-      <ul>
-        <li><strong>Planning.</strong> MoveIt tries straight-line moves first, then joint moves, and RRT only as a last resort. Near the face, the arm makes 3&nbsp;cm hops on a cheek, lifts 20&nbsp;cm between cheeks, and is capped at 4&nbsp;rad of total joint travel. Strokes stay 20&nbsp;mm clear of the eyes and lips.</li>
-        <li><strong>Control.</strong> Camera depth was off by up to 2.5&nbsp;cm near the edge of the face, so a fixed press depth missed one cheek entirely. Instead, the brush steps toward the surface until the wrist force sensor feels contact, then a PI loop adjusts depth to hold 1.5&nbsp;N on the cheek and 3&nbsp;N in the blush pan, with an 8&nbsp;N hard stop.</li>
-      </ul>
+      <h2>Design decisions</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Options</th><th scope="col">We chose</th><th scope="col">Why, and the cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CGAL mesh or MediaPipe</th><td>MediaPipe</td><td>Face landmarks from one image. It needs a realistic face, so we painted the mannequin.</td></tr>
+            <tr><th scope="row">Wrist or fixed camera</th><td>Wrist</td><td>Simpler calibration. The robot has to stop to look.</td></tr>
+            <tr><th scope="row">Free planner or straight line first</th><td>Straight line first</td><td>Short, predictable paths. It solves the joints every 5&nbsp;mm, so the arm does not flip near the head.</td></tr>
+            <tr><th scope="row">PI or PID</th><td>PI</td><td>The force signal is noisy and updates once per stop.</td></tr>
+            <tr><th scope="row">Continuous motion or stop and settle</th><td>Stop for 0.3&nbsp;s</td><td>Clean force readings. It is slow.</td></tr>
+            <tr><th scope="row">Fixed tray position or ArUco tags</th><td>Tags</td><td>The tray can move. The tags must stay visible.</td></tr>
+            <tr><th scope="row">HSV or CIELAB</th><td>CIELAB</td><td>HSV was unreliable for skin tone.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Analysis</h2>
+      <p><strong>Force control.</strong> The arm accepts position commands only, so contact force is regulated through brush depth. Each iteration commands a depth step &Delta;z, settles, samples the wrist force/torque sensor, and computes the force error e.</p>
+      <p class="formula">&Delta;z = k<sub>p</sub>&middot;e + k<sub>i</sub>&middot;&Sigma;e</p>
+      <p>k<sub>p</sub> = 0.4&nbsp;mm/N and k<sub>i</sub> = 0.1&nbsp;mm/N, capped at 2&nbsp;mm in the pan and 1&nbsp;mm on the cheek. Brush and surface act like a spring, F &asymp; k&middot;d. In the pan k &asymp; 0.85&nbsp;N/mm, so each step removes about a third of the error without overshooting. The brush backs off above 4&nbsp;N and the run stops at 8&nbsp;N.</p>
     </div>
 
     <div class="detail__media" data-reveal>
@@ -75,12 +130,67 @@
     </div>
 
     <div class="prose" data-reveal>
-      <h2>Challenges</h2>
-      <ul>
-        <li><strong>Head orientation.</strong> With the head upright, cheek poses pushed the arm into singularities and protective stops. Laying the head flat gave the camera a better view and kept the joints away from their limits.</li>
-        <li><strong>Wrist singularities.</strong> Long strokes from the cheekbone to the temple made the wrist swing toward the tray and its own arm. We shortened the strokes and centered them on the cheek.</li>
-        <li><strong>Skin color.</strong> HSV was unreliable for skin tone, so we switched to CIELAB.</li>
-      </ul>
+      <p><strong>Skin tone.</strong> Each cheek&rsquo;s color is measured in CIELAB and turned into an Individual Typology Angle.</p>
+      <p class="formula">ITA = arctan((L* &minus; 50) / b*)</p>
+      <p>If the cheeks differ by 5&deg; or more, the darker one gets the darker blush. In one run they read 31&deg; and 86&deg;. In another, with one cheek darkened for the test, &minus;14&deg; and 87&deg;.</p>
+      <p><strong>Wrist singularity.</strong> Every pose is scored by m = min(|sin &theta;<sub>wrist2</sub>|, |sin &theta;<sub>elbow</sub>|). Strokes with m below 0.15 are refused.</p>
+
+      <h2>Build</h2>
+      <p>The 3D-printed rig holds the brush and two blush pans on a raised stand. Every target is stored relative to the tags, so the robot still finds them after the rig moves. We modeled it in Onshape.</p>
+    </div>
+
+    <div class="detail__media" data-reveal>
+      <div class="shot-row" style="margin-top:0">
+        <figure class="shot">
+          <img src="makeup-cad-stand.png" alt="CAD model of the makeup rig stand: a top tray with a square recess and two round holes, on four posts above an open base frame." loading="lazy">
+          <figcaption>Raised stand</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="makeup-cad-brush.png" alt="CAD model of a tall square block with a round hole in the top to hold the brush." loading="lazy">
+          <figcaption>Brush holder</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="makeup-cad-pan.png" alt="CAD model of a flat square insert with a round recess and a small tab for a blush pan." loading="lazy">
+          <figcaption>Blush pan insert</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="prose" data-reveal>
+      <h2>Testing</h2>
+      <p>Testing used a painted foam mannequin head, lying flat. Values are from automatic run logs, December 3 to 10. Of 13 full attempts on the final code, 6 completed; most of the others were stopped by a safety check rather than a crash.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Logged runs</th><td>205, of which 143 on the real robot</td></tr>
+            <tr><th scope="row">Blush strokes on the real robot</th><td>151</td></tr>
+            <tr><th scope="row">Runs that painted every planned stroke</th><td>20</td></tr>
+            <tr><th scope="row">Runs that returned the brush</th><td>34</td></tr>
+            <tr><th scope="row">Moves near the face</th><td>297 straight-line, 44 free planner (87% straight)</td></tr>
+            <tr><th scope="row">Cheek contact force</th><td>1.0&ndash;1.6&nbsp;N against a 1.5&nbsp;N target</td></tr>
+            <tr><th scope="row">Cheek surface, touch vs. camera</th><td>14&nbsp;mm in front to 10&nbsp;mm behind</td></tr>
+            <tr><th scope="row">Full attempts on the final code</th><td>6 of 13 completed; 3 painted all four strokes</td></tr>
+            <tr><th scope="row">Time per run</th><td>About 5 minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A run can finish without all four strokes, because a stroke that cannot be planned is skipped. At the showcase the robot loaded the right shade and painted one stroke, then a safety check stopped it.</p>
+
+      <h2>Failure analysis</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Failure</th><th scope="col">Observation</th><th scope="col">Corrective action</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Free planner took huge detours</th><td>11.5&nbsp;rad of joint travel</td><td>Straight-line plans first, RRT only as a fallback</td></tr>
+            <tr><th scope="row">Wrist singularity</th><td>One short brush move cost 19.5&nbsp;rad</td><td>Score each pose and refuse bad ones</td></tr>
+            <tr><th scope="row">Camera depth error</th><td>Up to 14&nbsp;mm</td><td>Find the surface by touch, then PI force control</td></tr>
+            <tr><th scope="row">Brush length wrong</th><td>Off by 3.3&nbsp;cm</td><td>Pivot calibration; poses then agreed within 3&ndash;5&nbsp;mm</td></tr>
+            <tr><th scope="row">Head upright</th><td>Singularities and protective stops</td><td>Laid the head flat</td></tr>
+            <tr><th scope="row">Long strokes toward the temple</th><td>Wrist swung toward the tray and arm</td><td>Shorter strokes, centered on the cheek</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div class="detail__media" data-reveal>
@@ -97,25 +207,31 @@
     </div>
 
     <div class="prose" data-reveal>
-      <h2>What&rsquo;s next</h2>
-      <p>Force-controlled strokes along the whole cheek, closed-loop coverage that adds strokes until both cheeks are evenly pink, an iPad app for drawing a look on the camera image, and eyeliner and lipstick.</p>
+      <h2>Limitations and future work</h2>
+      <p>Testing was limited to a mannequin, and the head must remain stationary. Force sensor drift triggered protective stops, including during the showcase demonstration.</p>
+      <ul>
+        <li>Re-zero and filter the force sensor before each stroke</li>
+        <li>Add feedforward from the cheek&rsquo;s shape: z<sub>cmd</sub> = z<sub>surface</sub> + F<sub>target</sub>/k + (k<sub>p</sub>&middot;e + k<sub>i</sub>&middot;&Sigma;e)</li>
+        <li>Check force continuously during moves, not only between them</li>
+        <li>Track the face, then add lipstick and eyeliner</li>
+      </ul>
     </div>
 
     <div class="detail__meta">
       <div>
         <h3>Tools</h3>
         <ul class="pills">
-          <li class="pill">ROS&nbsp;2</li><li class="pill">UR7e</li><li class="pill">MoveIt</li><li class="pill">Python</li><li class="pill">MediaPipe</li><li class="pill">OpenCV</li><li class="pill">Intel RealSense</li><li class="pill">ArUco tags</li><li class="pill">Force/torque sensing</li><li class="pill">PI force control</li><li class="pill">RViz</li>
+          <li class="pill">ROS&nbsp;2</li><li class="pill">UR7e</li><li class="pill">MoveIt</li><li class="pill">Python</li><li class="pill">MediaPipe</li><li class="pill">OpenCV</li><li class="pill">Intel RealSense</li><li class="pill">ArUco tags</li><li class="pill">Force/torque sensing</li><li class="pill">PI force control</li><li class="pill">RViz</li><li class="pill">Onshape</li>
         </ul>
       </div>
       <div>
         <h3>Team</h3>
-        <p>EECS&nbsp;106A at UC&nbsp;Berkeley, Fall 2026, with Shannon McFadden, Jacqueline Garcia Marin, and Alicia Wang.</p>
+        <p>EECS&nbsp;106A at UC&nbsp;Berkeley, Fall 2026, with Shannon McFadden, Jacqueline Garcia Martin, and Alicia Wang.</p>
       </div>
     </div>
 
     <nav class="pagenav" aria-label="Projects">
-      <a class="pagenav__prev" href="ball-thrower.html">Ball Thrower</a>
+      <a class="pagenav__prev" href="index.html#work">All projects</a>
       <a class="pagenav__next" href="grip-gadget.html">Next: <span class="mark" style="--accent:var(--blossom)">Assistive Grip Device</span></a>
     </nav>
   </div>

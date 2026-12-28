@@ -33,22 +33,22 @@
 
     <p class="detail__eyebrow">BioPrinting @ Berkeley &middot; Design Engineer &middot; Jan 2026 &ndash; Jun 2026</p>
     <h1 class="detail__title" id="d-title">Canine Thoracic Limb <span class="mark mark--tall">Prosthesis</span></h1>
-    <p class="detail__result">A fitted prototype, validated on Ollie and reshaped through four owner-driven fitting changes.</p>
+    <p class="detail__result">A custom thoracic limb prosthesis prototype, fit-checked on a 12&nbsp;lb amputee dog and revised from owner feedback.</p>
     </header>
 
     <div class="detail__media" data-reveal>
       <figure class="shot" style="max-width:380px;justify-self:center;width:100%">
         <img src="ollie.png" alt="Ollie, a small gray and black senior dog with a shaggy coat, standing on a rug and looking back over his shoulder." loading="lazy">
-        <figcaption>Ollie, the dog we designed for</figcaption>
+        <figcaption>Ollie, the patient</figcaption>
       </figure>
       <div class="shot-row" style="margin-top:0">
         <figure class="shot">
           <img src="ntop1.png" alt="nTop render of a lattice harness: a curved honeycomb-pattern cuff with a small mounting post on one side." loading="lazy">
-          <figcaption>Honeycomb lattice harness in nTop</figcaption>
+          <figcaption>Honeycomb lattice harness modeled in nTop</figcaption>
         </figure>
         <figure class="shot">
           <img src="ntop2.png" alt="nTop render of the lattice harness from another angle, showing round attachment pads along one edge and the leg mounting post." loading="lazy">
-          <figcaption>Attachment pads and leg mount</figcaption>
+          <figcaption>Attachment pads and leg interface</figcaption>
         </figure>
         <figure class="shot">
           <img src="ntop3.png" alt="nTop render of the lattice harness placed against a 3D scan of Ollie&rsquo;s body to check the fit." loading="lazy">
@@ -62,31 +62,31 @@
     </div>
 
     <div class="prose" data-reveal>
-      <h2>The problem</h2>
-      <p>Most prosthetic solutions aren&rsquo;t built around the specific animal wearing them. We designed a custom leg for Ollie, a 10-year-old, 12&nbsp;lb dog who lost his entire right front limb, including the scapula, to a mast cell tumor four years earlier. A small, senior dog with an old full-limb amputation has very different needs from a typical prosthetic candidate.</p>
+      <h2>Problem statement</h2>
+      <p>Off-the-shelf prosthetics are not tailored to individual anatomy. The patient, Ollie, is a 10-year-old, 12&nbsp;lb dog who lost the entire right forelimb, including the scapula, to a mast cell tumor four years earlier. A small senior dog with a long-standing full-limb amputation has different needs from a typical candidate.</p>
 
-      <h2>Starting from a conversation</h2>
-      <p>Before any CAD, we interviewed Ollie&rsquo;s owner about his age, weight, amputation type, and years since surgery. That surfaced what a generic design would miss: after nearly half his life on three legs, comfort and gradual adaptation mattered as much as raw function. Three goals came straight out of that talk:</p>
+      <h2>Needs assessment</h2>
+      <p>An owner interview covered age, weight, amputation type, and time since surgery. After years on three legs, comfort and gradual adaptation mattered as much as function. Design requirements:</p>
       <ul>
-        <li><strong>Lightweight.</strong> Under about 10% of body weight (~1&nbsp;lb) so it wouldn&rsquo;t hinder him.</li>
-        <li><strong>Stable.</strong> A wide chest contact area to make up for the missing scapula.</li>
-        <li><strong>Supportive.</strong> Taking load off his remaining front limb, which already carries roughly 60% of his weight.</li>
+        <li><strong>Mass.</strong> Under about 10% of body weight (about 1&nbsp;lb).</li>
+        <li><strong>Stability.</strong> A wide chest contact area to compensate for the missing scapula.</li>
+        <li><strong>Load sharing.</strong> Offload the remaining forelimb. In a healthy dog, both forelimbs together carry about 60% of body weight, and Ollie has only one.</li>
       </ul>
 
-      <h2>Design &amp; materials</h2>
-      <p>I designed the leg in SolidWorks and ran FEA to find stress concentrations under load. The materials came out as a carbon fiber leg for a light, strong structure; a flexible TPU foot with a 20-30% honeycomb infill for grip, shock absorption, and a natural gait bounce; a TPU-and-Velcro harness sized to wrap a large area of the body since there was no residual limb to anchor to; and an EVA foam lining for comfort. We prototyped in PETG to conserve TPU stock, with the final version planned in full TPU. Mid-project presentation check-ins were where we pressure-tested those material choices.</p>
+      <h2>Design and material selection</h2>
+      <p>I designed the leg in SolidWorks and ran FEA to locate stress concentrations under load. Carbon fiber, PVC, and TPU were compared for strength, weight, and flexibility, and carbon fiber was selected for the leg. The system adds a TPU foot with 20&ndash;30% honeycomb infill for grip and shock absorption, a TPU-and-Velcro harness spread over a large body area because there is no residual limb, and an EVA foam liner. PETG was used for iteration prints, with final TPU parts planned.</p>
 
-      <h2>Iterating through a fitting</h2>
-      <p>We brought a prototype in for a first fitting directly on Ollie, and his and his owner&rsquo;s real-time reactions drove the next pass:</p>
+      <h2>Fitting and design revisions</h2>
+      <p>A first fitting on Ollie, with owner feedback, drove four revisions:</p>
       <ul>
-        <li>Reduced gaps in the harness for a more comfortable fit</li>
-        <li>Reshaped the leg opening to be smoother and more circular to prevent chafing</li>
-        <li>Resized the attachment point and cut the carbon fiber tube to the right height (~14.5&nbsp;cm)</li>
-        <li>Widened the Velcro holes and the foot base for stability</li>
+        <li>Reduced harness gaps to improve fit</li>
+        <li>Made the leg opening smoother and more circular to prevent chafing</li>
+        <li>Resized the attachment point and trimmed the carbon fiber tube to about 14.5&nbsp;cm</li>
+        <li>Widened the Velcro slots and foot base for stability</li>
       </ul>
 
-      <h2>How it turned out</h2>
-      <p>A fitted, functional prototype validated on Ollie himself and refined through direct owner input at every stage (needs assessment, material selection, and fitting) rather than assumptions.</p>
+      <h2>Results</h2>
+      <p>A fitted prototype, checked on the patient and refined with owner input at each stage: needs assessment, material selection, and fitting.</p>
     </div>
 
     <div class="detail__meta">
@@ -98,12 +98,12 @@
       </div>
       <div>
         <h3>Team</h3>
-        <p>A three-person project. Needs assessment, materials, and fitting were all driven by direct input from Ollie&rsquo;s owner.</p>
+        <p>Three-person team. Owner input informed needs assessment, material choice, and fitting.</p>
       </div>
     </div>
 
     <nav class="pagenav" aria-label="Projects">
-      <a class="pagenav__prev" href="kick-band.html">Pregnancy Kick Band</a>
+      <a class="pagenav__prev" href="desk-attachment.html">Lecture Hall Desk</a>
       <a class="pagenav__next" href="enabletech.html">Next: <span class="mark" style="--accent:var(--blossom)">EnableTech Website</span></a>
     </nav>
   </div>

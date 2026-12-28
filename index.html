@@ -64,27 +64,16 @@
     </div>
 
     <ul class="grid">
-        <li data-accent="terracotta" data-reveal>
-          <a class="card" href="ball-thrower.html">
-            <span class="card__img">
-              <img src="dog-ball-thrower1.png" alt="Red 3D-printed ball launcher prototype with exposed wiring, a tennis ball loaded, next to a laptop showing the session dashboard." loading="lazy">
-            </span>
-            <span class="card__body">
-              <h3>Autonomous Dog Ball Thrower</h3>
-              <span class="card__result">100+&nbsp;m of adaptive throws per session. The launcher reads how tired the dog is, adjusts each throw, and logs the session to a live dashboard.</span>
-              <span class="card__more">See the project</span>
-            </span>
-          </a>
-        </li>
-
         <li data-accent="blossom" data-reveal>
           <a class="card" href="makeup-robot.html">
             <span class="card__img">
               <img src="makeup-cover.png" alt="Robot camera view of a mannequin face beside a blue makeup tray with blush pans, with green overlays marking the face, the pans, and ArUco tags, and a status line reading READY." loading="lazy" style="object-position:45% center">
             </span>
             <span class="card__body">
+              <span class="card__cat">Robotics</span>
               <h3>Makeup-Applying Robot</h3>
-              <span class="card__result">An assistive UR7e arm that finds the face, picks up its own brush, matches blush to skin tone, and applies it with PI force control.</span>
+              <span class="card__result">Assistive UR7e system with face perception, skin-tone shade selection, and PI force-controlled application.</span>
+              <span class="card__skills"><span class="card__skill">ROS 2</span> <span class="card__skill">MoveIt</span> <span class="card__skill">MediaPipe</span> <span class="card__skill">Motion planning</span></span>
               <span class="card__more">See the project</span>
             </span>
           </a>
@@ -96,8 +85,10 @@
               <img src="newgrip2.png" alt="CAD render of the assistive grip device: a black telescoping arm with a gear-driven claw at one end and a forearm cuff at the other." style="object-position:12% center" loading="lazy">
             </span>
             <span class="card__body">
+              <span class="card__cat">Assistive Hardware</span>
               <h3>Assistive Grip Device</h3>
-              <span class="card__result">A 2-DOF forearm-mounted grip-assist wearable that reaches 30&Prime; and grips a trash bag with no finger movement. Co-designed with Tony, a UC&nbsp;Berkeley facilities worker, and cut 40% in weight.</span>
+              <span class="card__result">Passive 2-DOF forearm wearable with a spring-actuated gripper that holds a trash bag closed without finger input. About 40% lighter after iteration.</span>
+              <span class="card__skills"><span class="card__skill">SolidWorks</span> <span class="card__skill">3D printing</span> <span class="card__skill">Mechanism design</span> <span class="card__skill">User research</span></span>
               <span class="card__more">See the project</span>
             </span>
           </a>
@@ -109,8 +100,10 @@
               <img src="TAFLab%20Boat.jpeg" alt="A yellow prototype sail drone floating in San Francisco Bay, viewed from a dock, with the San Francisco skyline and a windsurfer in the background." loading="lazy" style="object-position:center 15%">
             </span>
             <span class="card__body">
+              <span class="card__cat">Marine Robotics</span>
               <h3>Autonomous Sail Drone Research</h3>
-              <span class="card__result">Built and assembled from scratch, then improved through CAD iterations: 25% lighter, rebuilt for solar, and validated at the marina sailing in all 8 directions, upwind included.</span>
+              <span class="card__result">Test-driven redesign of a solar sailboat prototype: 25% lighter, sailing autonomously in all 8 directions, upwind included.</span>
+              <span class="card__skills"><span class="card__skill">Machining</span> <span class="card__skill">3D printing</span> <span class="card__skill">Field testing</span> <span class="card__skill">Root-cause analysis</span></span>
               <span class="card__more">See the project</span>
             </span>
           </a>
@@ -122,8 +115,40 @@
               <img src="kickband-concept.jpg" alt="Render of a black pregnancy support band with four pressure sensors wired to a microcontroller." loading="lazy">
             </span>
             <span class="card__body">
-              <h3>Pregnancy Kick Band</h3>
-              <span class="card__result">A belly band that senses fetal kicks as light as 0.196&nbsp;N and streams them to an app I built, with a live 3D belly map, kick counts, and kick intensity.</span>
+              <span class="card__cat">Wearables</span>
+              <h3>Fetal Kick Monitoring Wearable</h3>
+              <span class="card__result">Abdominal band with four force sensors and a companion app for kick count, intensity, and location. Tested with simulated kicks.</span>
+              <span class="card__skills"><span class="card__skill">App design</span> <span class="card__skill">User research</span> <span class="card__skill">Prototyping</span></span>
+              <span class="card__more">See the project</span>
+            </span>
+          </a>
+        </li>
+
+        <li data-accent="terracotta" data-reveal>
+          <a class="card" href="ball-thrower.html">
+            <span class="card__img">
+              <img src="dog-ball-thrower1.png" alt="Red 3D-printed ball launcher prototype with exposed wiring, a tennis ball loaded, next to a laptop showing the session dashboard." loading="lazy">
+            </span>
+            <span class="card__body">
+              <span class="card__cat">Mechatronics</span>
+              <h3>Autonomous Dog Ball Thrower</h3>
+              <span class="card__result">IoT launcher with closed-loop speed control that adapts to the dog&rsquo;s return time, with session data on a web dashboard.</span>
+              <span class="card__skills"><span class="card__skill">CAD</span> <span class="card__skill">3D printing</span> <span class="card__skill">MicroPython</span> <span class="card__skill">Next.js</span></span>
+              <span class="card__more">See the project</span>
+            </span>
+          </a>
+        </li>
+
+        <li data-accent="moss" data-reveal>
+          <a class="card" href="desk-attachment.html">
+            <span class="card__img">
+              <img src="desk-open.jpg" alt="Folding plywood desk extension with a piano hinge and aluminum clamp arms." loading="lazy">
+            </span>
+            <span class="card__body">
+              <span class="card__cat">Hardware</span>
+              <h3>Portable Lecture Hall Desk</h3>
+              <span class="card__result">Folding, clamp-on desk extension that packs into a backpack. 86% of 36 surveyed students said lecture desks are too small.</span>
+              <span class="card__skills"><span class="card__skill">CAD</span> <span class="card__skill">Water-jet cutting</span> <span class="card__skill">Laser cutting</span> <span class="card__skill">Sheet metal</span></span>
               <span class="card__more">See the project</span>
             </span>
           </a>
@@ -135,8 +160,10 @@
               <img src="ntop2.png" alt="nTop render of a honeycomb lattice harness for a dog prosthetic, with round attachment pads and a leg mounting post." loading="lazy">
             </span>
             <span class="card__body">
+              <span class="card__cat">Prosthetics</span>
               <h3>Canine Thoracic Limb Prosthesis</h3>
-              <span class="card__result">A fitted prosthetic leg for Ollie, a senior dog. Reshaped through hands-on fitting on the dog himself, guided by his owner at every step.</span>
+              <span class="card__result">Custom forelimb prosthesis for a 12&nbsp;lb dog, designed in SolidWorks and revised after an on-patient fitting.</span>
+              <span class="card__skills"><span class="card__skill">SolidWorks</span> <span class="card__skill">FEA</span> <span class="card__skill">Material selection</span> <span class="card__skill">3D printing</span></span>
               <span class="card__more">See the project</span>
             </span>
           </a>
@@ -145,11 +172,13 @@
         <li data-accent="sunshine" data-reveal>
           <a class="card" href="enabletech.html">
             <span class="card__img">
-              <img src="Website%20Banner.png" alt="EnableTech site banner: an illustrated landscape with a large 'EnableTech' wordmark, featuring figures using a cane, wheelchair, and walker." loading="lazy" style="object-position:left">
+              <img src="website-banner.jpg" alt="EnableTech site banner: an illustrated landscape with part of a large 'EnableTech' wordmark, featuring figures using a cane, wheelchair, and walker." loading="lazy" style="object-position:left">
             </span>
             <span class="card__body">
+              <span class="card__cat">Web Accessibility</span>
               <h3>EnableTech Website</h3>
-              <span class="card__result">An accessibility-first site built to WCAG&nbsp;2.1&nbsp;AA. Keyboard-operable, screen-reader friendly, and designed for everyone from the start.</span>
+              <span class="card__result">Student organization site designed around WCAG&nbsp;2.1&nbsp;AA: semantic structure, keyboard operability, and screen reader support.</span>
+              <span class="card__skills"><span class="card__skill">HTML</span> <span class="card__skill">CSS</span> <span class="card__skill">WCAG 2.1 AA</span></span>
               <span class="card__more">See the project</span>
             </span>
           </a>

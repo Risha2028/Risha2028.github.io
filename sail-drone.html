@@ -33,64 +33,65 @@
 
     <p class="detail__eyebrow">Undergraduate Researcher &middot; Jun 2026 &ndash; Aug 2026</p>
     <h1 class="detail__title" id="d-title">Autonomous Sail <span class="mark mark--tall">Drone Research</span></h1>
-    <p class="detail__result">Built and assembled a full autonomous sailboat prototype from scratch, and improved it through CAD iterations. Cut boat mass 25% and sailed autonomously in all 8 directions, including upwind.</p>
+    <p class="detail__result">Autonomous sailboat research prototype. Field test data drove a hull and keel redesign that cut mass 25% and restored autonomous sailing in all 8 directions, including upwind.</p>
     </header>
 
     <div class="detail__media" data-reveal>
       <figure class="shot shot--bleed">
         <img src="TAFLab%20Boat.jpeg" alt="A yellow prototype sail drone floating in San Francisco Bay, viewed from a dock, with the San Francisco skyline and a windsurfer in the background." loading="lazy">
-        <figcaption>The boat on the bay during field testing at the marina</figcaption>
+        <figcaption>Prototype during marina field testing</figcaption>
       </figure>
       <div class="shot-duo">
         <figure class="shot">
           <img src="tafcad.png" alt="CAD assembly of the sail drone: a tall segmented yellow sail above a black cylindrical hull, with a dark keel plate and a white outrigger float below and a small yellow rudder blade at the stern." loading="lazy">
-          <figcaption>CAD of the boat: segmented sail, hull, keel, and rudder</figcaption>
+          <figcaption>CAD assembly: segmented sail, hull, keel, and rudder</figcaption>
         </figure>
         <figure class="shot">
           <img src="tafcad2.png" alt="Exploded CAD view of the sail drone, separating the sail segments, hull tube, mounting brackets, electronics trays, end caps, keel plate, rudder, and float." loading="lazy">
-          <figcaption>Exploded view showing how the parts assemble</figcaption>
+          <figcaption>Exploded assembly view</figcaption>
         </figure>
       </div>
     </div>
 
     <div class="prose" data-reveal>
-      <h2>The project</h2>
-      <p>An autonomous sailboat drone that combines sail propulsion, pendulum-based wave energy converters, and deck-mounted solar to stay powered at sea indefinitely, carrying water-temperature and dissolved-oxygen sensors. As an undergraduate researcher I built and assembled the full prototype from scratch, from machined lathe and mill parts and 3D-printed parts. I did not model the boat from scratch. I designed CAD iterations over the summer to improve it, taking those changes through fabrication and assembly. Along the way I owned two problems: why the boat couldn&rsquo;t sail upwind, and how to run it on solar.</p>
+      <h2>Project overview</h2>
+      <p>The research platform is designed to combine sail propulsion, pendulum-based wave energy converters, and deck-mounted solar for long-duration, self-powered operation with water-temperature and dissolved-oxygen sensing. On a 5-person team, I assembled the boat and made parts by lathe, mill, and 3D printing. The base CAD model was not mine; I designed CAD revisions over the summer and took them through fabrication and assembly.</p>
 
-      <h2>Root-cause: the upwind problem</h2>
-      <p>I ran systematic tests on a pentagonal course covering different points of sail and found a consistent pattern: the boat would turn to point upwind but never actually make ground that way, which points to insufficient keel moment. To fix it, I reduced the boat&rsquo;s overall weight by 25% and reengineered and lengthened the hull so it could sail autonomously in all 8 directions.</p>
+      <h2>Root-cause analysis: upwind performance</h2>
+      <p>I ran repeated test laps on an octagonal, 8-waypoint course, logging speed, trajectory, and sail behavior. At the upwind waypoints the boat turned into the wind instead of holding its tack, consistently across runs. The suspected cause was insufficient keel moment. The team redesigned from this data: a longer hull tube, resized and reweighted keels, and 25% less mass. The boat then sailed autonomously in all 8 directions.</p>
 
       <h2>Mechanical redesign</h2>
       <ul>
-        <li>Rudder shaft kept snapping under load in aluminum, so I switched it to steel for far more strength</li>
-        <li>Redesigned the guide tube for the sail shaft, which was difficult to insert during assembly (design for assembly)</li>
-        <li>Redesigned components that weren&rsquo;t reachable with a screwdriver during maintenance</li>
-        <li>Added a sail plate behind the rudder for control drag, and wings on the keel for turn stability</li>
+        <li><strong>Rudder shaft.</strong> 6061-T6 aluminum shafts bent and fractured at the servo coupling; replaced with 1045 steel at the same diameter, with no further failures in testing</li>
+        <li><strong>Sail shaft guide.</strong> A 3D-printed funneled tube replaced an open hole, so the shaft aligns with the encoder on the first try instead of taking 10+ minutes</li>
+        <li><strong>Serviceability.</strong> Components inaccessible to a screwdriver were redesigned for maintenance</li>
+        <li><strong>Control surfaces.</strong> A plate behind the rudder adds control drag, and keel wings improve turn stability</li>
       </ul>
 
-      <h2>Power system: going solar</h2>
-      <p>I re-engineered the power budget from scratch: a baseline 12&nbsp;V / 10&nbsp;Ah battery charged through a 45&nbsp;W panel and MPPT controller, then an upgrade to a 30&nbsp;W, 21.2%-efficient panel with a boost converter and MPPT controller feeding a 36&nbsp;V battery system for full-day autonomous operation. I resized the PCB in KiCad and hand-soldered it, offset the added hardware weight with more buoyancy, integrated reflective material, sealed the enclosure to IP68 for ocean deployment, and built power monitoring into the circuit with data sent over MQTT to a phone app. Paired with propeller-assist mode, the panel can generate roughly 180&nbsp;Wh per six-hour run.</p>
+      <h2>Solar power system</h2>
+      <p>I selected the panel. A first 45&nbsp;W panel with an MPPT controller was too large and heavy and did not work. Measured demand was about 12&nbsp;Wh per 6&nbsp;hours (about 2&nbsp;W average), so a smaller panel was sufficient. The final system uses a 30&nbsp;W, 800&nbsp;g panel with an MPPT controller and voltage booster charging the 36&nbsp;V battery, and ran a full day of autonomous operation. An INA sensor measured power, with telemetry sent over MQTT to a phone app.</p>
+      <p style="margin-top:1rem">I hand-soldered the electronics. Buoyancy was increased to offset added mass, and reflective material was added. Marina testing showed water ingress at the gasket compression screws, so the team moved to a manufacturer-rated IP68 enclosure with cable glands.</p>
 
-      <h2>How it turned out</h2>
-      <p>Back at the marina, we sent the boat waypoints from a ground station and confirmed the sailing fixes by having it sail autonomously in all 8 directions, including upwind.</p>
+      <h2>Results</h2>
+      <p>Marina validation used ground-station waypoint commands. The boat sailed autonomously in all 8 directions, including upwind.</p>
     </div>
 
     <div class="detail__meta">
       <div>
         <h3>Tools</h3>
         <ul class="pills">
-          <li class="pill">Lathe &amp; mill machining</li><li class="pill">3D printing</li><li class="pill">KiCad PCB resizing</li><li class="pill">Hand soldering</li><li class="pill">Root-cause testing</li><li class="pill">MPPT / voltage regulation</li><li class="pill">MQTT telemetry</li><li class="pill">Marine field testing</li>
+          <li class="pill">Lathe &amp; mill machining</li><li class="pill">3D printing</li><li class="pill">Hand soldering</li><li class="pill">Root-cause testing</li><li class="pill">Solar panel selection</li><li class="pill">MQTT telemetry</li><li class="pill">Marine field testing</li>
         </ul>
       </div>
       <div>
-        <h3>Role</h3>
-        <p>Undergraduate Researcher, Jun 2026 &ndash; Aug 2026. Built and assembled the prototype from scratch and improved it with CAD iterations, across mechanical fabrication, power electronics, and field testing.</p>
+        <h3>My contribution</h3>
+        <p>Undergraduate Researcher, Jun 2026 &ndash; Aug 2026, on a 5-person team. Assembly, machining, 3D printing, field testing, rudder shaft calculation, sail shaft guide design, and solar panel selection.</p>
       </div>
     </div>
 
     <nav class="pagenav" aria-label="Projects">
       <a class="pagenav__prev" href="grip-gadget.html">Assistive Grip Device</a>
-      <a class="pagenav__next" href="kick-band.html">Next: <span class="mark" style="--accent:var(--blossom)">Pregnancy Kick Band</span></a>
+      <a class="pagenav__next" href="kick-band.html">Next: <span class="mark" style="--accent:var(--blossom)">Fetal Kick Monitoring Wearable</span></a>
     </nav>
   </div>
 </main>
